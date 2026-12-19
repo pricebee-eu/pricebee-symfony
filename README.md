@@ -33,7 +33,16 @@ pricebee:
     site: lt   # your country's site: lt, lv, ee or es; links in the answers point to it
 ```
 
-To check the setup (the token and secret are never shown):
+To call another PriceBee, e.g. a local or staging one, set the API's full base URL; it wins over
+the site:
+
+```yaml
+when@dev:
+    pricebee:
+        base_url: 'http://pricebee.test/api/v1/shop'
+```
+
+To check the setup, including the API address it calls (the token and secret are never shown):
 
 ```bash
 bin/console pricebee:status
@@ -135,6 +144,7 @@ handled before the failure are skipped then; the rest run again. Handled event i
 pricebee:
     token: ~                       # the shop's API token
     site: lt                       # lt, lv, ee or es
+    base_url: ~                    # the API's full base URL instead (local, staging)
     timeout: 10                    # seconds per request
     webhook:
         secret: ~                  # the webhook's secret

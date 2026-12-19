@@ -10,13 +10,13 @@ use PriceBee\Webhooks\WebhookReceiver;
 /** @internal builds the bundle's services from its config, with a clear message for what's missing */
 final class ClientFactory
 {
-    public static function create(?string $token, string $site, float $timeout): PriceBee
+    public static function create(?string $token, string $site, float $timeout, ?string $baseUrl = null): PriceBee
     {
         if ($token === null || $token === '') {
             throw new \RuntimeException('Set pricebee.token (e.g. %env(PRICEBEE_TOKEN)%) to call the PriceBee API.');
         }
 
-        return new PriceBee($token, ['site' => $site ?: 'lt', 'timeout' => $timeout]);
+        return new PriceBee($token, ['site' => $site ?: 'lt', 'timeout' => $timeout] + ($baseUrl !== null && $baseUrl !== '' ? ['base_url' => $baseUrl] : []));
     }
 
     public static function webhookReceiver(?string $secret, ?string $previousSecret): WebhookReceiver

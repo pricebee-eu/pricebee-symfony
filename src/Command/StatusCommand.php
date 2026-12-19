@@ -12,11 +12,12 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Routing\RouterInterface;
 
 /** bin/console pricebee:status: whether the bundle is set up, without showing the token or secret */
-#[AsCommand(name: 'pricebee:status', description: "Show whether PriceBee is set up: site, token, webhook secret and route")]
+#[AsCommand(name: 'pricebee:status', description: "Show whether PriceBee is set up: API address, token, webhook secret and route")]
 final class StatusCommand extends Command
 {
     public function __construct(
-        private readonly string $site,
+        /** The API address the client calls */
+        private readonly string $apiUrl,
         private readonly bool $hasToken,
         private readonly bool $hasWebhookSecret,
         private readonly ?RouterInterface $router = null,
@@ -30,7 +31,7 @@ final class StatusCommand extends Command
         $route = $this->router?->getRouteCollection()->get('pricebee_webhook');
 
         $io->definitionList(
-            ['Site' => 'pricebee.'.($this->site ?: 'lt')],
+            ['API' => $this->apiUrl],
             ['Token' => $this->hasToken ? '<info>set</info>' : '<comment>not set</comment> (pricebee.token)'],
             ['Webhook secret' => $this->hasWebhookSecret ? '<info>set</info>' : '<comment>not set</comment> (pricebee.webhook.secret)'],
             ['Webhook route' => $route !== null ? 'POST '.$route->getPath() : '<comment>not imported</comment> (@PriceBeeBundle/config/routes.php)'],

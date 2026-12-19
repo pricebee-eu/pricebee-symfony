@@ -34,6 +34,7 @@ final class PriceBeeBundle extends AbstractBundle
             ->children()
                 ->scalarNode('token')->defaultNull()->info("The shop's API token, from the PriceBee partner panel's API page")->end()
                 ->scalarNode('site')->defaultValue('lt')->info("Your country's PriceBee site: lt, lv, ee or es. Links in the answers point to it.")->end()
+                ->scalarNode('base_url')->defaultNull()->info("The API's full base URL instead of the site's, e.g. a local or staging PriceBee (http://pricebee.test/api/v1/shop); wins over the site")->end()
                 ->floatNode('timeout')->defaultValue(10.0)->info('Seconds per request')->end()
                 ->arrayNode('webhook')
                     ->addDefaultsIfNotSet()
@@ -54,7 +55,7 @@ final class PriceBeeBundle extends AbstractBundle
 
         $services->set(PriceBee::class)
             ->factory([ClientFactory::class, 'create'])
-            ->args([$config['token'], $config['site'], $config['timeout']]);
+            ->args([$config['token'], $config['site'], $config['timeout'], $config['base_url']]);
 
         $services->set(WebhookReceiver::class)
             ->factory([ClientFactory::class, 'webhookReceiver'])
@@ -72,7 +73,7 @@ final class PriceBeeBundle extends AbstractBundle
         if (class_exists(\Symfony\Component\Console\Command\Command::class)) {
             $services->set(StatusCommand::class)
                 ->args([
-                    $config['site'],
+                    $config['base_url'] ?: 'https://pricebee.'.($config['site'] ?: 'lt').'/api/v1/shop',
                     $config['token'] !== null && $config['token'] !== '',
                     $config['webhook']['secret'] !== null && $config['webhook']['secret'] !== '',
                     service('router')->nullOnInvalid(),
