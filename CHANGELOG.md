@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Needs `pricebee/pricebee-php` 1.1: `deactivateOffers()` and `activateOffers()` take offers off PriceBee at once and bring them back.
+
 ## 1.0.3
 
 - `pricebee:status` works with the config from env vars: it crashed when `base_url` came from an empty `%env()%`, and reported an empty token env var as set.
