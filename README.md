@@ -73,6 +73,14 @@ final class SearchController
 
 `$pricebee->allMarketPrices()` goes through your products with the market's prices.
 
+Your feeds and how their recent imports went (a token allowed **Feed status**):
+
+```php
+foreach ($pricebee->feeds() as $feed) {
+    $feed->lastImport()?->succeeded(); // and ->reason, ->error, ->offersRead, ...
+}
+```
+
 When an offer sells out, take it off PriceBee at once instead of waiting for your next feed import
 (a token allowed **Offer availability**, free on every plan):
 

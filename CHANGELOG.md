@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Needs `pricebee/pricebee-php` 1.2: `feeds()` lists your feeds with their recent imports.
+
 ## 1.1.0
 
 - Needs `pricebee/pricebee-php` 1.1: `deactivateOffers()` and `activateOffers()` take offers off PriceBee at once and bring them back.
