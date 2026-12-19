@@ -51,6 +51,12 @@ final class Kernel extends BaseKernel
 
     private ?string $run = null;
 
+    // Its own, not the package root: Symfony writes config/reference.php and schema.json there
+    public function getProjectDir(): string
+    {
+        return __DIR__;
+    }
+
     public function getCacheDir(): string
     {
         // A fresh one per kernel, so no test sees another's handled events
