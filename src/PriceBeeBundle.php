@@ -71,11 +71,13 @@ final class PriceBeeBundle extends AbstractBundle
             ->tag('controller.service_arguments');
 
         if (class_exists(\Symfony\Component\Console\Command\Command::class)) {
+            // The raw values, judged when it runs: with %env()% they're only placeholders here
             $services->set(StatusCommand::class)
                 ->args([
-                    $config['base_url'] ?: 'https://pricebee.'.($config['site'] ?: 'lt').'/api/v1/shop',
-                    $config['token'] !== null && $config['token'] !== '',
-                    $config['webhook']['secret'] !== null && $config['webhook']['secret'] !== '',
+                    $config['site'],
+                    $config['base_url'],
+                    $config['token'],
+                    $config['webhook']['secret'],
                     service('router')->nullOnInvalid(),
                 ])
                 ->tag('console.command');

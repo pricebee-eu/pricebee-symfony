@@ -16,10 +16,10 @@ use Symfony\Component\Routing\RouterInterface;
 final class StatusCommand extends Command
 {
     public function __construct(
-        /** The API address the client calls */
-        private readonly string $apiUrl,
-        private readonly bool $hasToken,
-        private readonly bool $hasWebhookSecret,
+        private readonly ?string $site,
+        private readonly ?string $baseUrl,
+        private readonly ?string $token,
+        private readonly ?string $webhookSecret,
         private readonly ?RouterInterface $router = null,
     ) {
         parent::__construct();
@@ -29,14 +29,16 @@ final class StatusCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
         $route = $this->router?->getRouteCollection()->get('pricebee_webhook');
+        $hasToken = $this->token !== null && $this->token !== '';
+        $hasWebhookSecret = $this->webhookSecret !== null && $this->webhookSecret !== '';
 
         $io->definitionList(
-            ['API' => $this->apiUrl],
-            ['Token' => $this->hasToken ? '<info>set</info>' : '<comment>not set</comment> (pricebee.token)'],
-            ['Webhook secret' => $this->hasWebhookSecret ? '<info>set</info>' : '<comment>not set</comment> (pricebee.webhook.secret)'],
+            ['API' => $this->baseUrl ?: 'https://pricebee.'.($this->site ?: 'lt').'/api/v1/shop'],
+            ['Token' => $hasToken ? '<info>set</info>' : '<comment>not set</comment> (pricebee.token)'],
+            ['Webhook secret' => $hasWebhookSecret ? '<info>set</info>' : '<comment>not set</comment> (pricebee.webhook.secret)'],
             ['Webhook route' => $route !== null ? 'POST '.$route->getPath() : '<comment>not imported</comment> (@PriceBeeBundle/config/routes.php)'],
         );
 
-        return $this->hasToken ? Command::SUCCESS : Command::FAILURE;
+        return $hasToken ? Command::SUCCESS : Command::FAILURE;
     }
 }

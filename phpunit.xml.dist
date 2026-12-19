@@ -13,6 +13,9 @@
     <php>
         <server name="APP_ENV" value="test" force="true"/>
         <server name="KERNEL_CLASS" value="PriceBee\Symfony\Tests\App\Kernel"/>
+        <server name="PRICEBEE_TOKEN" value="test-token"/>
+        <server name="PRICEBEE_WEBHOOK_SECRET" value="whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"/>
+        <server name="PRICEBEE_WEBHOOK_PREVIOUS_SECRET" value="whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"/>
     </php>
     <source>
         <include>

@@ -35,10 +35,12 @@ final class Kernel extends BaseKernel
             // Filesystem, as in a real app: array pools are reset between requests
             'cache' => ['app' => 'cache.adapter.filesystem'],
         ]);
+        // From env vars, as a real app has it (phpunit.xml.dist sets them)
         $container->extension('pricebee', [
-            'token' => 'test-token',
+            'token' => '%env(PRICEBEE_TOKEN)%',
             'site' => 'lv',
-            'webhook' => ['secret' => self::SECRET, 'previous_secret' => self::OLD_SECRET],
+            'base_url' => '%env(default::PRICEBEE_BASE_URL)%',
+            'webhook' => ['secret' => '%env(PRICEBEE_WEBHOOK_SECRET)%', 'previous_secret' => '%env(PRICEBEE_WEBHOOK_PREVIOUS_SECRET)%'],
         ]);
         // For the tests to reach the client; apps autowire it
         $container->services()->alias('test.pricebee', \PriceBee\PriceBee::class)->public();
