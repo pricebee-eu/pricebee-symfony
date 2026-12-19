@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- `pricebee:status` works with the config from env vars: it crashed when `base_url` came from an empty `%env()%`, and reported an empty token env var as set.
+
 ## 1.0.2
 
 - `pricebee.base_url`: call any PriceBee API, e.g. a local or staging one; wins over the site. `pricebee:status` shows the API address.

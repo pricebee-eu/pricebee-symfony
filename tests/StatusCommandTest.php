@@ -29,4 +29,17 @@ final class StatusCommandTest extends KernelTestCase
         $this->assertStringNotContainsString('test-token', $output);
         $this->assertStringNotContainsString(Kernel::SECRET, $output);
     }
+
+    public function test_an_empty_env_var_counts_as_not_set(): void
+    {
+        $_SERVER['PRICEBEE_TOKEN'] = '';
+        try {
+            $tester = new CommandTester((new Application(static::bootKernel()))->find('pricebee:status'));
+
+            $this->assertSame(1, $tester->execute([]), 'fails without a token');
+            $this->assertStringContainsString('not set', $tester->getDisplay());
+        } finally {
+            $_SERVER['PRICEBEE_TOKEN'] = 'test-token';
+        }
+    }
 }
