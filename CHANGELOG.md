@@ -3,6 +3,7 @@
 ## 1.0.2
 
 - `pricebee.base_url`: call any PriceBee API, e.g. a local or staging one; wins over the site. `pricebee:status` shows the API address.
+- No longer ships `config/reference.php` and `config/schema.json`, which Symfony generated during the package's own tests.
 
 ## 1.0.1
 
