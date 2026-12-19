@@ -22,7 +22,7 @@ final class StatusCommandTest extends KernelTestCase
 
         $this->assertSame(0, $tester->execute([]));
         $output = $tester->getDisplay();
-        foreach (['pricebee.lv', 'POST /pricebee/webhook'] as $expected) {
+        foreach (['https://pricebee.lv/api/v1/shop', 'POST /pricebee/webhook'] as $expected) {
             $this->assertStringContainsString($expected, $output);
         }
         $this->assertSame(2, substr_count($output, 'set'), 'token and secret reported set');

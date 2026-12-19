@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- `pricebee.base_url`: call any PriceBee API, e.g. a local or staging one; wins over the site. `pricebee:status` shows the API address.
+
 ## 1.0.1
 
 - `bin/console pricebee:status`: the site, whether the token and webhook secret are set (never their values), and the webhook route if imported.
