@@ -71,7 +71,16 @@ final class SearchController
 }
 ```
 
-`$pricebee->allMarketPrices()` goes through your products with the market's prices. Errors are
+`$pricebee->allMarketPrices()` goes through your products with the market's prices.
+
+When an offer sells out, take it off PriceBee at once instead of waiting for your next feed import
+(a token allowed **Offer availability**, free on every plan):
+
+```php
+$pricebee->deactivateOffers(['SKU-4471'], holdHours: 6); // stays down 6 hours even if your feed still lists it
+$pricebee->activateOffers(['SKU-4471']);                 // back in stock
+```
+ Errors are
 exceptions: see the client's README.
 
 ## Webhooks
