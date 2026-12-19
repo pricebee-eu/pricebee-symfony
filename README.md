@@ -33,6 +33,12 @@ pricebee:
     site: lt   # your country's site: lt, lv, ee or es; links in the answers point to it
 ```
 
+To check the setup (the token and secret are never shown):
+
+```bash
+bin/console pricebee:status
+```
+
 ## Search and market prices
 
 Type-hint `PriceBee\PriceBee` and Symfony injects the configured client:

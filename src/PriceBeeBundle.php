@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PriceBee\Symfony;
 
 use PriceBee\PriceBee;
+use PriceBee\Symfony\Command\StatusCommand;
 use PriceBee\Symfony\Controller\WebhookController;
 use PriceBee\Webhooks\WebhookReceiver;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
@@ -67,5 +68,16 @@ final class PriceBeeBundle extends AbstractBundle
                 $config['webhook']['remember_events_for'],
             ])
             ->tag('controller.service_arguments');
+
+        if (class_exists(\Symfony\Component\Console\Command\Command::class)) {
+            $services->set(StatusCommand::class)
+                ->args([
+                    $config['site'],
+                    $config['token'] !== null && $config['token'] !== '',
+                    $config['webhook']['secret'] !== null && $config['webhook']['secret'] !== '',
+                    service('router')->nullOnInvalid(),
+                ])
+                ->tag('console.command');
+        }
     }
 }

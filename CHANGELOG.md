@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- `bin/console pricebee:status`: the site, whether the token and webhook secret are set (never their values), and the webhook route if imported.
+
 ## 1.0.0
 
 - `PriceBeeBundle`: the `pricebee` config (token, site, webhook secret) and an autowirable `PriceBee\PriceBee` client.
