@@ -2,7 +2,7 @@
 
 ## 1.4.0
 
-- Needs `pricebee/pricebee-php` 1.5: `me()`, visitor ids and click tracking (`search(visitorId:, trackClicks:)`, `searchClick()`) and `searchInsights()`; README examples.
+- Needs `pricebee/pricebee-php` 1.6: `me()`, visitor ids and click tracking (`search(visitorId:, trackClicks:)`, `searchClick()`), the search's `role`, and `searchInsights()` (per role too); README examples.
 
 ## 1.3.0
 

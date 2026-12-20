@@ -7,7 +7,7 @@
     "homepage": "https://github.com/pricebee-eu/pricebee-symfony",
     "require": {
         "php": "^8.1",
-        "pricebee/pricebee-php": "^1.5",
+        "pricebee/pricebee-php": "^1.6",
         "symfony/config": "^6.4 || ^7.4 || ^8.1",
         "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.1",
         "symfony/event-dispatcher": "^6.4 || ^7.4 || ^8.1",
