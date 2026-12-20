@@ -163,6 +163,7 @@ pricebee:
     site: lt                       # lt, lv, ee or es
     base_url: ~                    # the API's full base URL instead (local, staging)
     timeout: 10                    # seconds per request
+    user_agent: ~                  # your integration's name, e.g. my-shop-sync/2.1 (added to the User-Agent)
     webhook:
         secret: ~                  # the webhook's secret
         previous_secret: ~         # while rotating

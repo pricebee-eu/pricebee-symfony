@@ -23,6 +23,13 @@ final class ClientFactoryTest extends TestCase
         $this->assertSame('https://pricebee.lv/api/v1/shop', (new \ReflectionProperty(\PriceBee\PriceBee::class, 'baseUrl'))->getValue(ClientFactory::create('token', 'lv', 10.0, '')));
     }
 
+    public function test_the_user_agent_names_the_bundle_symfony_and_the_apps_integration(): void
+    {
+        $options = (new \ReflectionProperty(\PriceBee\PriceBee::class, 'options'))->getValue(ClientFactory::create('token', 'lt', 10.0, null, 'my-shop-sync/2.1'));
+
+        $this->assertMatchesRegularExpression('~^pricebee-symfony/\S+ Symfony/'.preg_quote(\Symfony\Component\HttpKernel\Kernel::VERSION, '~').' my-shop-sync/2\.1$~', $options['user_agent']);
+    }
+
     public function test_without_a_webhook_secret_it_says_what_to_set(): void
     {
         $this->expectExceptionMessage('Set pricebee.webhook.secret');

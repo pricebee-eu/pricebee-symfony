@@ -4,19 +4,35 @@ declare(strict_types=1);
 
 namespace PriceBee\Symfony;
 
+use Composer\InstalledVersions;
 use PriceBee\PriceBee;
+use Symfony\Component\HttpKernel\Kernel;
 use PriceBee\Webhooks\WebhookReceiver;
 
 /** @internal builds the bundle's services from its config, with a clear message for what's missing */
 final class ClientFactory
 {
-    public static function create(?string $token, string $site, float $timeout, ?string $baseUrl = null): PriceBee
+    public static function create(?string $token, string $site, float $timeout, ?string $baseUrl = null, ?string $userAgent = null): PriceBee
     {
         if ($token === null || $token === '') {
             throw new \RuntimeException('Set pricebee.token (e.g. %env(PRICEBEE_TOKEN)%) to call the PriceBee API.');
         }
 
-        return new PriceBee($token, ['site' => $site ?: 'lt', 'timeout' => $timeout] + ($baseUrl !== null && $baseUrl !== '' ? ['base_url' => $baseUrl] : []));
+        return new PriceBee($token, [
+            'site' => $site ?: 'lt',
+            'timeout' => $timeout,
+            'user_agent' => trim(self::userAgent().' '.($userAgent ?? '')),
+        ] + ($baseUrl !== null && $baseUrl !== '' ? ['base_url' => $baseUrl] : []));
+    }
+
+    /** pricebee-symfony/1.3.0 Symfony/7.4.27, after the client's own pricebee-php/x PHP/y */
+    public static function userAgent(): string
+    {
+        $version = InstalledVersions::isInstalled('pricebee/pricebee-symfony')
+            ? ltrim((string) InstalledVersions::getPrettyVersion('pricebee/pricebee-symfony'), 'v')
+            : 'dev';
+
+        return 'pricebee-symfony/'.$version.' Symfony/'.Kernel::VERSION;
     }
 
     public static function webhookReceiver(?string $secret, ?string $previousSecret): WebhookReceiver
