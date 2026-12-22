@@ -8,12 +8,11 @@ use Composer\InstalledVersions;
 use PriceBee\PriceBee;
 use Symfony\Component\HttpKernel\Kernel;
 use PriceBee\Webhooks\WebhookReceiver;
-use Psr\Log\LoggerInterface;
 
 /** @internal builds the bundle's services from its config, with a clear message for what's missing */
 final class ClientFactory
 {
-    public static function create(?string $token, string $site, float $timeout, ?string $baseUrl = null, ?string $userAgent = null, ?LoggerInterface $logger = null): PriceBee
+    public static function create(?string $token, string $site, float $timeout, ?string $baseUrl = null, ?string $userAgent = null): PriceBee
     {
         if ($token === null || $token === '') {
             throw new \RuntimeException('Set pricebee.token (e.g. %env(PRICEBEE_TOKEN)%) to call the PriceBee API.');
@@ -23,7 +22,7 @@ final class ClientFactory
             'site' => $site ?: 'lt',
             'timeout' => $timeout,
             'user_agent' => trim(self::userAgent().' '.($userAgent ?? '')),
-        ] + ($baseUrl !== null && $baseUrl !== '' ? ['base_url' => $baseUrl] : []) + ($logger !== null ? ['logger' => $logger] : []));
+        ] + ($baseUrl !== null && $baseUrl !== '' ? ['base_url' => $baseUrl] : []));
     }
 
     /** pricebee-symfony/1.3.0 Symfony/7.4.27, after the client's own pricebee-php/x PHP/y */

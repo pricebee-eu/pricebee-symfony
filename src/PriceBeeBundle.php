@@ -57,17 +57,12 @@ final class PriceBeeBundle extends AbstractBundle
 
         $client = $services->set(PriceBee::class)
             ->factory([ClientFactory::class, 'create'])
-            ->args([
-                $config['token'],
-                $config['site'],
-                $config['timeout'],
-                $config['base_url'],
-                $config['user_agent'],
-                $config['logging'] ? service('logger')->nullOnInvalid() : null,
-            ]);
+            ->args([$config['token'], $config['site'], $config['timeout'], $config['base_url'], $config['user_agent']]);
         if ($config['logging']) {
-            // MonologBundle gives it its own channel, for monolog.yaml to route; without it, the logger service as is
-            $client->tag('monolog.logger', ['channel' => 'pricebee']);
+            // The client is a PSR-3 LoggerAwareInterface; no logger service, no call. MonologBundle gives
+            // it its own channel, for monolog.yaml to route; without it, the logger service as is.
+            $client->call('setLogger', [service('logger')->ignoreOnInvalid()])
+                ->tag('monolog.logger', ['channel' => 'pricebee']);
         }
 
         $services->set(WebhookReceiver::class)
