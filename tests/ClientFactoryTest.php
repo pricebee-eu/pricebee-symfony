@@ -30,6 +30,15 @@ final class ClientFactoryTest extends TestCase
         $this->assertMatchesRegularExpression('~^pricebee-symfony/\S+ Symfony/'.preg_quote(\Symfony\Component\HttpKernel\Kernel::VERSION, '~').' my-shop-sync/2\.1$~', $options['user_agent']);
     }
 
+    public function test_a_logger_is_passed_to_the_client_and_none_is_none(): void
+    {
+        $logger = new \Psr\Log\NullLogger();
+        $options = fn (\PriceBee\PriceBee $client) => (new \ReflectionProperty(\PriceBee\PriceBee::class, 'options'))->getValue($client);
+
+        $this->assertSame($logger, $options(ClientFactory::create('token', 'lt', 10.0, null, null, $logger))['logger']);
+        $this->assertArrayNotHasKey('logger', $options(ClientFactory::create('token', 'lt', 10.0)));
+    }
+
     public function test_without_a_webhook_secret_it_says_what_to_set(): void
     {
         $this->expectExceptionMessage('Set pricebee.webhook.secret');

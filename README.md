@@ -42,6 +42,23 @@ when@dev:
         base_url: 'http://pricebee.test/api/v1/shop'
 ```
 
+The client logs to your app's `logger` service, on its own Monolog channel `pricebee`: each request
+at `debug` (method, path, status, duration, a search's `search_id`), refused requests at `warning`,
+server errors and no answer at `error`. Never the token, and a visitor's search text only at
+`debug`. Route or quieten the channel in `monolog.yaml` like any other, e.g. a file of its own:
+
+```yaml
+monolog:
+    channels: ['pricebee']
+    handlers:
+        pricebee:
+            type: stream
+            path: '%kernel.logs_dir%/pricebee.log'
+            channels: ['pricebee']
+```
+
+`logging: false` turns it off.
+
 To check the setup, including the API address it calls (the token and secret are never shown):
 
 ```bash
@@ -190,6 +207,7 @@ pricebee:
     base_url: ~                    # the API's full base URL instead (local, staging)
     timeout: 10                    # seconds per request
     user_agent: ~                  # your integration's name, e.g. my-shop-sync/2.1 (added to the User-Agent)
+    logging: true                  # log requests to the logger service, Monolog channel pricebee
     webhook:
         secret: ~                  # the webhook's secret
         previous_secret: ~         # while rotating

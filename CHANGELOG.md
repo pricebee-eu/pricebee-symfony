@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- The client logs to the app's `logger` service, on the Monolog channel `pricebee`: each request at `debug`, refused requests at `warning`, server errors and no answer at `error`; `logging: false` turns it off. Needs `pricebee/pricebee-php` 1.8.
+
 ## 1.4.0
 
 - Needs `pricebee/pricebee-php` 1.6: `me()`, visitor ids and click tracking (`search(visitorId:, trackClicks:)`, `searchClick()`), the search's `role`, and `searchInsights()` (per role too); README examples.
