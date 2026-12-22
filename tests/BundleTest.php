@@ -65,6 +65,9 @@ final class BundleTest extends WebTestCase
         $this->assertInstanceOf(PriceBee::class, $client);
 
         $this->assertSame('https://pricebee.lv/api/v1/shop', (new \ReflectionProperty(PriceBee::class, 'baseUrl'))->getValue($client));
+        // setLogger() with the app's logger service (FrameworkBundle's here; MonologBundle's pricebee channel in an app with it)
+        $logger = (new \ReflectionProperty(PriceBee::class, 'logger'))->getValue($client)->logger;
+        $this->assertSame(static::getContainer()->get('logger'), $logger);
     }
 
     public function test_each_event_is_dispatched_as_itself_and_as_webhook_event_received(): void

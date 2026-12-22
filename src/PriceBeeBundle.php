@@ -37,6 +37,7 @@ final class PriceBeeBundle extends AbstractBundle
                 ->scalarNode('base_url')->defaultNull()->info("The API's full base URL instead of the site's, e.g. a local or staging PriceBee (http://pricebee.test/api/v1/shop); wins over the site")->end()
                 ->floatNode('timeout')->defaultValue(10.0)->info('Seconds per request')->end()
                 ->scalarNode('user_agent')->defaultNull()->info("Your integration's name for the User-Agent, e.g. my-shop-sync/2.1 (this bundle adds its own and Symfony's version)")->end()
+                ->booleanNode('logging')->defaultTrue()->info('Log the requests (debug), refused ones (warning) and failures (error) to the logger service, Monolog channel "pricebee"; never the token')->end()
                 ->arrayNode('webhook')
                     ->addDefaultsIfNotSet()
                     ->children()
@@ -54,9 +55,15 @@ final class PriceBeeBundle extends AbstractBundle
     {
         $services = $container->services();
 
-        $services->set(PriceBee::class)
+        $client = $services->set(PriceBee::class)
             ->factory([ClientFactory::class, 'create'])
             ->args([$config['token'], $config['site'], $config['timeout'], $config['base_url'], $config['user_agent']]);
+        if ($config['logging']) {
+            // The client is a PSR-3 LoggerAwareInterface; no logger service, no call. MonologBundle gives
+            // it its own channel, for monolog.yaml to route; without it, the logger service as is.
+            $client->call('setLogger', [service('logger')->ignoreOnInvalid()])
+                ->tag('monolog.logger', ['channel' => 'pricebee']);
+        }
 
         $services->set(WebhookReceiver::class)
             ->factory([ClientFactory::class, 'webhookReceiver'])
